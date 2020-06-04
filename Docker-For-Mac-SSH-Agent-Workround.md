@@ -11,6 +11,8 @@ cicdenv$ cicdctl
 
 # Load a key
 📦 USER:~/cicdenv$ ssh-add ~/.ssh/kops_rsa
+Enter passphrase for /home/terraform/.ssh/kops_rsa: 
+Identity added: /home/terraform/.ssh/kops_rsa (/home/terraform/.ssh/kops_rsa)
 
 # Connect to bastion with forwarded agent (keys)
 📦 fred:~/cicdenv$ cicdctl bastion ssh <workspace>

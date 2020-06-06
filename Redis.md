@@ -47,3 +47,12 @@ systemctl daemon-reload
 systemctl enable redis-server.service
 systemctl start  redis-server.service
 ```
+
+## Client
+```bash
+docker run --rm -it \
+    -v /var/run/redis/sock:/var/run/redis/sock \
+    --entrypoint /usr/local/bin/redis-cli \
+    redis \
+    -s /var/run/redis/sock 
+```

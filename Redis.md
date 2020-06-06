@@ -1,6 +1,8 @@
 ## Server
 Redis-6+ with ACLs running on a local UDS only.
 
+NOTE: systemd socket-activation is not supported
+
 /etc/systemd/system/redis-server.service:
 ```ini
 [Unit]

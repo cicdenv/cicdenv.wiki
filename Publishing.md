@@ -2,7 +2,7 @@
 https://github.com/vogtech/cicdenv is the upstream private repo.
 
 publish.sh:
-```
+```bash
 #!/bin/bash
 
 set -eu -o pipefail

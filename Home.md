@@ -1,5 +1,5 @@
 ## Accounts
-[[files/CI-CD-Accounts-Overview-2020-06-07.png]]
+[[files/CI-CD-Accounts-Overview-2020-06-07-02.png]]
 
 ## Terraform
 CI/CD Environment terraform root modules:

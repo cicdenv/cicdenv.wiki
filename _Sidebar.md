@@ -2,6 +2,7 @@
 * [CI/CD Environment](https://docs.google.com/presentation/d/1zqD1LQgQZK1_uJGTdZ64SRYV2dtpdqbiJrH-Ekr7JKs/)
   * [Bastion Service](https://docs.google.com/presentation/d/19ytRvaBg0QrlciX1pEgoqATQSfBkOHdcAI-9S9lG_Kg/)
   * [Jenkins Service](https://docs.google.com/presentation/d/1OjWUfC8R4ty7fspi5A1BPYFhTqreb2EsLAo85lRw3os/)
+  * [Redis Service](https://docs.google.com/presentation/d/1ToFI-Ooa2M4Ap1eKzkM2Ts2ERLhgaQN_S7JoG_Kog4o/)
   * [Kubernetes Service](https://docs.google.com/presentation/d/12OyOXtvkYO4D6Y85AVPfGZQY1yVOoho8xhEFiDBino4/)
 
 ## AWS

@@ -7,7 +7,8 @@
   * [Kubernetes Service](https://docs.google.com/presentation/d/12OyOXtvkYO4D6Y85AVPfGZQY1yVOoho8xhEFiDBino4/)
 
 ## AWS
-* [EC2 Cost Model (us-west-2)](https://docs.google.com/spreadsheets/d/1D9WSyOVBW8kTfA97Ucx4X4G8q0j2lJbTjKL6Uzu8brg/)
+* [EC2 Cost Data (us-west-2)](https://docs.google.com/spreadsheets/d/1D9WSyOVBW8kTfA97Ucx4X4G8q0j2lJbTjKL6Uzu8brg/)
+* [EC2 Cost Model (us-west-2)](https://docs.google.com/spreadsheets/d/1f5KpwT0FVM6el1KJLpqSFVZLV-587K36JfXiOzzx0z0/)
 
 ## Workarounds
 ### Mac

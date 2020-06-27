@@ -1,8 +1,10 @@
-Branch: `release-1.18`
+KOPS only provides tagged releases.  To test with the latest from master or a release branch you'll have to build and upload the client binary and cloud assets.
+
+Example: [release-1.18 branch](https://github.com/kubernetes/kops/tree/release-1.18)
 
 ## Build Setup
 ```bash
-# aws scli
+# aws cli - install with pyenv+venv
 pyenv local 3.8.3
 virtualenv .venv
 . .venv/bin/activate
@@ -13,8 +15,10 @@ git clone --single-branch --branch "release-1.18" "https://github.com/kubernetes
 cd kops
 kops$
 
-# golang tooling
+# golang tooling - gvm
+# gvm use go1.4
 kops$ gvm install "$(grep 'GOVERSION=' Makefile | cut -d= -f2)"
+kops$ gvm use "go$(grep 'GOVERSION=' Makefile | cut -d= -f2)"
 
 # bazel
 curl https://bazel.build/bazel-release.pub.gpg | sudo apt-key add -
@@ -25,21 +29,22 @@ kops$ sudo apt install "bazel-$(cat .bazelversion)"
 
 ## Build
 ```bash
-kops$ make
+kops$ make CI=yes STATIC_BUILD=yes
 
-export S3_BUCKET_NAME="kops.cicdenv.com"
-kops$ AWS_PROFILE=admin-main make dev-upload "S3_BUCKET=s3://${S3_BUCKET_NAME}/"
+export S3_BUCKET_NAME="kops-builds-cicdenv-com"
+kops$ AWS_PROFILE=admin-main make dev-upload  CI=yes STATIC_BUILD=yes "S3_BUCKET=s3://${S3_BUCKET_NAME}/"
 ```
 
 ## Run
 ```bash
 export AWS_REGION="us-west-2"
-export S3_BUCKET_NAME="kops.cicdenv.com"
+export S3_BUCKET_NAME="kops-cicdenv-com"
 
-# 1.18.0-beta.1
-export KOPS_VERSION=$(bazel run //cmd/kops version -- --short)
+# 1.18.0-beta.2
+# export KOPS_VERSION="$(bazel run //cmd/kops version -- --short)"
+export KOPS_VERSION="$($(which kops) version --short)"
 export KOPS_BASE_URL=https://s3-${AWS_REGION}.amazonaws.com/${S3_BUCKET_NAME}/kops/${KOPS_VERSION}/
-kops create cluster <clustername> --zones us-east-1b
+kops create cluster ...
 ```
 
 ## Links

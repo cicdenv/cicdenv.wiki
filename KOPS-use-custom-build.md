@@ -35,6 +35,20 @@ export S3_BUCKET_NAME="kops-builds-cicdenv-com"
 kops$ AWS_PROFILE=admin-main make dev-upload  CI=yes STATIC_BUILD=yes "S3_BUCKET=s3://${S3_BUCKET_NAME}/"
 ```
 
+## Release in Github Fork
+```
+kops$ which kops
+${HOME}/.gvm/pkgsets/go1.13.9/global/bin/kops
+
+sha256sum "$(which kops)"
+cp "$(which kops)" /tmp/kops-linux-amd64
+
+# Create a release in github
+v1.18.0-beta-2-<git-sha>
+Comment: sha256
+Attach /tmp/kops-linux-amd64
+```
+
 ## Run
 ```bash
 export AWS_REGION="us-west-2"

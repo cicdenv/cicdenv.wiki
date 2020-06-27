@@ -36,6 +36,7 @@ kops$ AWS_PROFILE=admin-main make dev-upload  CI=yes STATIC_BUILD=yes "S3_BUCKET
 ```
 
 ## Release in Github Fork
+* https://github.com/fred-vogt/kops/releases/tag/v1.18.0-beta.2-6309b96
 ```
 kops$ which kops
 ${HOME}/.gvm/pkgsets/go1.13.9/global/bin/kops

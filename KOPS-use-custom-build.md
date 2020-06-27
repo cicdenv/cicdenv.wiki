@@ -56,7 +56,7 @@ Attach /tmp/kops-linux-amd64
 ## Run
 ```bash
 export AWS_REGION="us-west-2"
-export S3_BUCKET_NAME="kops-cicdenv-com"
+export S3_BUCKET_NAME="kops-builds-..."
 
 # 1.18.0-beta.2
 # export KOPS_VERSION="$(bazel run //cmd/kops version -- --short)"

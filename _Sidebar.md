@@ -11,5 +11,8 @@
 * [EC2 Cost Model (us-west-2)](https://docs.google.com/spreadsheets/d/1f5KpwT0FVM6el1KJLpqSFVZLV-587K36JfXiOzzx0z0/)
 
 ## Workarounds
+### KOPS
+* [custom builds](KOPS-use-custom-build)
+
 ### Mac
 * [SSH Agent](Docker-For-Mac-SSH-Agent-Workround)

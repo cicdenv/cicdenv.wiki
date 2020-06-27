@@ -16,7 +16,31 @@ resource "aws_s3_bucket" "kops_builds" {
 }
 
 data "aws_iam_policy_document" "kops_builds_s3" {
-   ...
+  ...
+
+  statement {
+    principals {
+      type = "AWS"
+
+      identifiers = local.org_account_roots
+    }
+
+    actions = [
+      "s3:List*",
+      "s3:Get*",
+    ]
+
+    resources = [
+      "arn:aws:s3:::${aws_s3_bucket.kops_builds.bucket}",
+      "arn:aws:s3:::${aws_s3_bucket.kops_builds.bucket}/kops/*",
+    ]
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:sourceVpce"
+      values   = var.vpc_endpoints
+    }
+  }
 
   statement {
     principals {
@@ -38,7 +62,7 @@ data "aws_iam_policy_document" "kops_builds_s3" {
     condition {
       test     = "IpAddress"
       variable = "aws:SourceIp"
-      values   = var.whitelisted_cidr_blocks
+      values   = var.allowed_cidr_blocks
     }
   }
 }

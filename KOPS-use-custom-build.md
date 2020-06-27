@@ -2,6 +2,53 @@ KOPS only provides tagged releases.  To test with the latest from master or a re
 
 Example: [release-1.18 branch](https://github.com/kubernetes/kops/tree/release-1.18)
 
+## S3 Build Bucket
+For a "private" bucket:
+```
+resource "aws_s3_bucket" "kops_builds" {
+  bucket = "kops-builds-${replace(var.domain, ".", "-")}"
+
+  cors_rule {
+    allowed_headers = ["*"]
+    allowed_methods = ["GET", "HEAD"]
+    allowed_origins = ["*"]
+  }
+}
+
+data "aws_iam_policy_document" "kops_builds_s3" {
+   ...
+
+  statement {
+    principals {
+      type = "*"
+
+      identifiers = ["*"]
+    }
+
+    actions = [
+      "s3:List*",
+      "s3:Get*",
+    ]
+
+    resources = [
+      "arn:aws:s3:::${aws_s3_bucket.kops_builds.bucket}",
+      "arn:aws:s3:::${aws_s3_bucket.kops_builds.bucket}/kops/*",
+    ]
+
+    condition {
+      test     = "IpAddress"
+      variable = "aws:SourceIp"
+      values   = var.whitelisted_cidr_blocks
+    }
+  }
+}
+
+resource "aws_s3_bucket_policy" "kops_builds" {
+  bucket = aws_s3_bucket.kops_builds.bucket
+  policy = data.aws_iam_policy_document.kops_builds_s3.json
+}
+```
+
 ## Build Setup
 ```bash
 # aws cli - install with pyenv+venv

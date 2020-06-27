@@ -4,7 +4,7 @@ Example: [release-1.18 branch](https://github.com/kubernetes/kops/tree/release-1
 
 ## S3 Build Bucket
 For a "private" bucket:
-```
+```hcl
 resource "aws_s3_bucket" "kops_builds" {
   bucket = "kops-builds-${replace(var.domain, ".", "-")}"
 

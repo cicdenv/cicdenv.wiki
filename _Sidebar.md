@@ -5,6 +5,7 @@
   * [Redis Service](https://docs.google.com/presentation/d/1ToFI-Ooa2M4Ap1eKzkM2Ts2ERLhgaQN_S7JoG_Kog4o/)
   * [Postgres Service](https://docs.google.com/presentation/d/1VUN7BXwQhzXQeBhyNRIeC4v8KheU3d0hUgeVhkEX-xU/)
   * [Kubernetes Service](https://docs.google.com/presentation/d/12OyOXtvkYO4D6Y85AVPfGZQY1yVOoho8xhEFiDBino4/)
+* [Repo complexity](cloc-output)
 
 ## AWS
 * [EC2 Cost Data (us-west-2)](https://docs.google.com/spreadsheets/d/1D9WSyOVBW8kTfA97Ucx4X4G8q0j2lJbTjKL6Uzu8brg/)

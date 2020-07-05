@@ -15,5 +15,5 @@ else
     fi
 fi
 
-$ssh_agent_forwarding
+docker run ... $ssh_agent_forwarding ...
 ```

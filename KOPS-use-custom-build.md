@@ -87,8 +87,10 @@ cd kops
 kops$
 
 # golang tooling - gvm
-# gvm use go1.4
-kops$ gvm install "$(grep 'GOVERSION=' Makefile | cut -d= -f2)"
+bash < <(curl -s -S -L https://raw.githubusercontent.com/moovweb/gvm/master/binscripts/gvm-installer)
+gvm install go1.4 -B
+gvm use go1.4
+kops$ gvm install "go$(grep 'GOVERSION=' Makefile | cut -d= -f2)"
 kops$ gvm use "go$(grep 'GOVERSION=' Makefile | cut -d= -f2)"
 
 # bazel

@@ -91,11 +91,20 @@ bash < <(curl -s -S -L https://raw.githubusercontent.com/moovweb/gvm/master/bins
 kops$ gvm install "go$(grep 'GOVERSION=' Makefile | cut -d= -f2)" -B
 kops$ gvm use "go$(grep 'GOVERSION=' Makefile | cut -d= -f2)"
 
-# bazel
+# bazel - ubuntu
 curl https://bazel.build/bazel-release.pub.gpg | sudo apt-key add -
 echo "deb [arch=amd64] https://storage.googleapis.com/bazel-apt stable jdk1.8" \
     | sudo tee /etc/apt/sources.list.d/bazel.list
-kops$ sudo apt install "bazel-$(cat .bazelversion)" 
+kops$ sudo apt install "bazel-$(cat .bazelversion)"
+
+# bazel - mac
+brew install bazel
+(cd "/usr/local/Cellar/bazel/3.3.1/libexec/bin" && curl -LO https://releases.bazel.build/2.2.0/release/bazel-2.2.0-darwin-x86_64 && chmod +x bazel-2.2.0-darwin-x86_64)
+
+bazel clean --expunge 
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+sudo xcodebuild -license
+bazel clean --expunge 
 ```
 
 ## Build

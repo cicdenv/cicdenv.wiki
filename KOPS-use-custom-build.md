@@ -149,3 +149,4 @@ kops create cluster ...
 * https://github.com/kubernetes/kops/blob/master/docs/development/building.md
 * https://kubernetes-kops.netlify.app/development/adding_a_feature/
 * [Developer Experience Improvements #2307](https://github.com/kubernetes/kops/issues/2307)
+* [Xcode version must be specified to use an Apple CROSSTOOL](https://github.com/protocolbuffers/protobuf/issues/3655)

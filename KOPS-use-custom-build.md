@@ -153,9 +153,9 @@ git fetch origin pull/ID/head:BRANCHNAME
 git fetch origin pull/9500/head:aws-iam-authenticator-modes-9500
 git checkout aws-iam-authenticator-modes-9500
 
-make CI=yes STATIC_BUILD=yes VERSION=1.19.0-alpha.2
-make CI=yes STATIC_BUILD=yes VERSION=1.19.0-alpha.2 "$(pwd)/.build/dist/linux/amd64/kops"
-AWS_PROFILE=admin-main make dev-upload  CI=yes STATIC_BUILD=yes VERSION=1.19.0-alpha.2 "S3_BUCKET=s3://${S3_BUCKET_NAME}/"
+make STATIC_BUILD=yes VERSION=1.19.0-alpha.2
+make STATIC_BUILD=yes VERSION=1.19.0-alpha.2 "$(pwd)/.build/dist/linux/amd64/kops"
+AWS_PROFILE=admin-main make dev-upload STATIC_BUILD=yes VERSION=1.19.0-alpha.2 "S3_BUCKET=s3://${S3_BUCKET_NAME}/"
 
 shasum -a 256 "$(pwd)/.build/dist/linux/amd64/kops"
 cp "$(pwd)/.build/dist/linux/amd64/kops" ~/Downloads/kops-linux-amd64

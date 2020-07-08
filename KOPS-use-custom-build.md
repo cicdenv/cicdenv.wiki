@@ -145,8 +145,18 @@ export KOPS_BASE_URL=https://s3-${AWS_REGION}.amazonaws.com/${S3_BUCKET_NAME}/ko
 kops create cluster ...
 ```
 
+## PRs
+* https://github.com/kubernetes/kops/pull/9500
+```
+git fetch origin pull/ID/head:BRANCHNAME
+
+git fetch origin pull/9500/head:aws-iam-authenticator-modes-9500
+git checkout aws-iam-authenticator-modes-9500
+```
+
 ## Links
 * https://github.com/kubernetes/kops/blob/master/docs/development/building.md
 * https://kubernetes-kops.netlify.app/development/adding_a_feature/
 * [Developer Experience Improvements #2307](https://github.com/kubernetes/kops/issues/2307)
 * [Xcode version must be specified to use an Apple CROSSTOOL](https://github.com/protocolbuffers/protobuf/issues/3655)
+* https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/checking-out-pull-requests-locally

@@ -10,7 +10,7 @@
 
 ## AWS
 * [EC2 Cost Data (us-west-2)](https://docs.google.com/spreadsheets/d/1D9WSyOVBW8kTfA97Ucx4X4G8q0j2lJbTjKL6Uzu8brg/)
-* [EC2 Cost Models(https://docs.google.com/spreadsheets/d/1f5KpwT0FVM6el1KJLpqSFVZLV-587K36JfXiOzzx0z0/)
+* [EC2 Cost Models](https://docs.google.com/spreadsheets/d/1f5KpwT0FVM6el1KJLpqSFVZLV-587K36JfXiOzzx0z0/)
 
 ## Custom Builds
 * [KOPS](KOPS-use-custom-build)

@@ -161,6 +161,13 @@ shasum -a 256 "$(pwd)/.build/dist/linux/amd64/kops"
 cp "$(pwd)/.build/dist/linux/amd64/kops" ~/Downloads/kops-linux-amd64
 ```
 
+## Forks
+```
+git remote add <name> ...
+git fetch <name>
+git checkout --track <name>/<branch>
+```
+
 ## Links
 * https://github.com/kubernetes/kops/blob/master/docs/development/building.md
 * https://kubernetes-kops.netlify.app/development/adding_a_feature/

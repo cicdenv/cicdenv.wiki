@@ -148,9 +148,9 @@ kops create cluster ...
 ## PRs
 * https://github.com/kubernetes/kops/pull/9500
 ```
-git fetch origin pull/ID/head:BRANCHNAME
+git fetch <main-remote> pull/<id>/head:<local-branch>
 
-git fetch origin pull/9500/head:aws-iam-authenticator-modes-9500
+git fetch upstream pull/9500/head:aws-iam-authenticator-modes-9500
 git checkout aws-iam-authenticator-modes-9500
 
 make STATIC_BUILD=yes VERSION=1.19.0-alpha.2

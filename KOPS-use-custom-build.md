@@ -147,7 +147,7 @@ kops create cluster ...
 
 ## PRs
 * https://github.com/kubernetes/kops/pull/9500
-```
+```bash
 git fetch <main-remote> pull/<id>/head:<local-branch>
 
 git fetch upstream pull/9500/head:aws-iam-authenticator-modes-9500
@@ -165,7 +165,7 @@ cp "$(pwd)/.build/dist/linux/amd64/kops" ~/Downloads/kops-linux-amd64
 ```
 
 ## Forks
-```
+```bash
 git remote add <name> ...
 git fetch <name>
 git checkout --track <name>/<branch>

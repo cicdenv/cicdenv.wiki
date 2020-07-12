@@ -119,16 +119,13 @@ kops$ AWS_PROFILE=admin-main make dev-upload  STATIC_BUILD=yes "S3_BUCKET=s3://$
 
 ## Release in Github Fork
 For easy inclusion in container builds.
-* https://github.com/fred-vogt/kops/releases/tag/v1.18.0-beta.2-6309b96
+* https://github.com/<user>/kops/releases/tag/v<ci-version>-<git-sha>
 ```bash
-kops$ which kops
-${HOME}/.gvm/pkgsets/go1.13.9/global/bin/kops
-
-sha256sum "$(which kops)"
-cp "$(which kops)" /tmp/kops-linux-amd64
+cp "$(pwd)/.build/dist/linux/amd64/kops" /tmp/kops-linux-amd64
+sha256sum /tmp/kops-linux-amd64
 
 # Create a release in github
-v1.18.0-beta-2-<git-sha>
+v<ci-version>-<git-sha>
 Comment: sha256
 Attach /tmp/kops-linux-amd64
 ```

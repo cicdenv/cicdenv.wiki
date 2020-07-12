@@ -111,10 +111,10 @@ bazel clean --expunge
 ```bash
 # Must enable STATIC_BUILD
 
-kops$ make CI=yes STATIC_BUILD=yes
+kops$ make STATIC_BUILD=yes
 
 export S3_BUCKET_NAME="kops-builds-..."
-kops$ AWS_PROFILE=admin-main make dev-upload  CI=yes STATIC_BUILD=yes "S3_BUCKET=s3://${S3_BUCKET_NAME}/"
+kops$ AWS_PROFILE=admin-main make dev-upload  STATIC_BUILD=yes "S3_BUCKET=s3://${S3_BUCKET_NAME}/"
 ```
 
 ## Release in Github Fork

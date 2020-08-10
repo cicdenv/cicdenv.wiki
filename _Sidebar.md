@@ -15,4 +15,5 @@
 
 ## Custom Builds
 * [KOPS](KOPS-use-custom-build)
+* [Lambda AL2 Layers](Lambda-Amazon-Linux-2-Binary-Layers)
 

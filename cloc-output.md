@@ -34,7 +34,7 @@ SUM:                            985           5378           1495          28681
 --------------------------------------------------------------------------------
 ```
 
-### cicdenv
+### jenkins-library
 ```bash
 jenkins-library$ docker run -it --rm -v "$(pwd):/jenkins-library" cloc /jenkins-library
       34 text files.

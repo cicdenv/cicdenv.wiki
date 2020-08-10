@@ -8,14 +8,16 @@ Lambda layers can be used to supply binaries in `/opt/{bin,lib}`.
 
 Example: `wireguard-tools` (Makefile):
 ```make
-mkdir -p "$(CURDIR)/layer/bin"
-docker run --rm -v "$(CURDIR)/layer:/output" "lambci/yumda:2" \
-    bash -c '\
-yum install -y wireguard-tools; \
-cp /lambda/opt/bin/wg /output/bin; \
-'
+build:
+	mkdir -p "$(CURDIR)/layer/bin"
+	docker run --rm -v "$(CURDIR)/layer:/output" "lambci/yumda:2" \
+	    bash -c '\
+	yum install -y wireguard-tools; \
+	cp /lambda/opt/bin/wg /output/bin; \
+	'
 
-docker run --rm -it -v "$(CURDIR)/layer:/opt" --entrypoint wg "lambci/lambda:python3.8" genkey
+test:
+	docker run --rm -it -v "$(CURDIR)/layer:/opt" --entrypoint wg "lambci/lambda:python3.8" genkey
 ```
 
 ## From source
@@ -24,24 +26,26 @@ docker run --rm -it -v "$(CURDIR)/layer:/opt" --entrypoint wg "lambci/lambda:pyt
 Example: `wireguard-tools` (Makefile):
 ```make
 WG_TOOLS_VERSION = 1.0.20200513
-mkdir -p "$(CURDIR)/layer/bin"
-docker run --rm -v "$(CURDIR)/layer:/output" "lambci/lambda-base-2:build" \
-    bash -c '\
-cat /etc/os-release; \
-yum install -y xz gcc make; \
-export PATH="${PATH}:/opt/bin"; \
-export LIBRARY_PATH="/opt/lib/gcc/x86_64-redhat-linux/7:/opt/lib:/usr/lib64:/usr/lib"; \
-export LD_LIBRARY_PATH="/opt/lib:/usr/lib64:/usr/lib"; \
-export LDFLAGS="-L/opt/lib"; \
-echo "/opt/lib" > /etc/ld.so.conf.d/opt.conf; ldconfig; \
-curl -Ls -o /tmp/wireguard-tools-$(WG_TOOLS_VERSION).tar.xz \
-    https://git.zx2c4.com/wireguard-tools/snapshot/wireguard-tools-$(WG_TOOLS_VERSION).tar.xz; \
-(cd /tmp; tar -xJf /tmp/wireguard-tools-$(WG_TOOLS_VERSION).tar.xz); \
-(cd /tmp/wireguard-tools-$(WG_TOOLS_VERSION)/src; make); \
-cp /tmp/wireguard-tools-$(WG_TOOLS_VERSION)/src/wg /output/bin; \
-'
+build:
+	mkdir -p "$(CURDIR)/layer/bin"
+	docker run --rm -v "$(CURDIR)/layer:/output" "lambci/lambda-base-2:build" \
+	    bash -c '\
+	cat /etc/os-release; \
+	yum install -y xz gcc make; \
+	export PATH="${PATH}:/opt/bin"; \
+	export LIBRARY_PATH="/opt/lib/gcc/x86_64-redhat-linux/7:/opt/lib:/usr/lib64:/usr/lib"; \
+	export LD_LIBRARY_PATH="/opt/lib:/usr/lib64:/usr/lib"; \
+	export LDFLAGS="-L/opt/lib"; \
+	echo "/opt/lib" > /etc/ld.so.conf.d/opt.conf; ldconfig; \
+	curl -Ls -o /tmp/wireguard-tools-$(WG_TOOLS_VERSION).tar.xz \
+	    https://git.zx2c4.com/wireguard-tools/snapshot/wireguard-tools-$(WG_TOOLS_VERSION).tar.xz; \
+	(cd /tmp; tar -xJf /tmp/wireguard-tools-$(WG_TOOLS_VERSION).tar.xz); \
+	(cd /tmp/wireguard-tools-$(WG_TOOLS_VERSION)/src; make); \
+	cp /tmp/wireguard-tools-$(WG_TOOLS_VERSION)/src/wg /output/bin; \
+	'
 
-docker run --rm -it -v "$(CURDIR)/layer:/opt" --entrypoint wg "lambci/lambda:python3.8" genkey
+test:
+	docker run --rm -it -v "$(CURDIR)/layer:/opt" --entrypoint wg "lambci/lambda:python3.8" genkey
 ```
 
 ## Links

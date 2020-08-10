@@ -6,6 +6,7 @@ Lambda layers can be used to supply binaries in `/opt/{bin,lib}`.
 ## yumda supported
 * https://github.com/lambci/yumda
 
+Example: `wireguard-tools`:
 ```make
 mkdir -p "$(CURDIR)/layer/bin"
 docker run --rm -v "$(CURDIR)/layer:/output" "lambci/yumda:2" \
@@ -20,7 +21,7 @@ docker run --rm -it -v "$(CURDIR)/layer:/opt" --entrypoint wg "lambci/lambda:pyt
 ## From source
 * https://github.com/lambci/docker-lambda
 
-Example: wireguard-tools:
+Example: `wireguard-tools`:
 ```make
 WG_TOOLS_VERSION = 1.0.20200513
 mkdir -p "$(CURDIR)/layer/bin"

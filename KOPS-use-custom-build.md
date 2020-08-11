@@ -88,7 +88,10 @@ kops$
 
 # golang tooling - gvm
 bash < <(curl -s -S -L https://raw.githubusercontent.com/moovweb/gvm/master/binscripts/gvm-installer)
-kops$ gvm use go1.4  # for compiling golang versions
+# Kops pre 1.19
+kops$ gvm install "go$(grep 'GOVERSION=' Makefile | cut -d= -f2)" -B
+kops$ gvm use "go$(grep 'GOVERSION=' Makefile | cut -d= -f2)"
+# kops 1.19+
 kops$ gvm install "go$(grep -E 'go[ ]+[0-9]+\.[0-9]+' go.mod | cut -d' ' -f2)" -B
 kops$ gvm use "go$(grep -E 'go[ ]+[0-9]+\.[0-9]+' go.mod | cut -d' ' -f2)"
 

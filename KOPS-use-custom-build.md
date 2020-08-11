@@ -123,7 +123,7 @@ kops$ AWS_PROFILE=admin-main make dev-upload  STATIC_BUILD=yes "S3_BUCKET=s3://$
 
 ## Release in Github Fork
 For easy inclusion in container builds.
-* https://github.com/<user>/kops/releases/tag/v<ci-version>-<git-sha>
+* `https://github.com/<user>/kops/releases/tag/v<ci-version>-<git-sha>`
 ```bash
 cp "$(pwd)/.build/dist/linux/amd64/kops" /tmp/kops-linux-amd64
 sha256sum /tmp/kops-linux-amd64

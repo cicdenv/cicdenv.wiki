@@ -115,6 +115,7 @@ bazel clean --expunge
 ```bash
 # Must enable STATIC_BUILD
 
+# .build/local/kops
 kops$ make STATIC_BUILD=yes
 
 export S3_BUCKET_NAME="kops-builds-..."
@@ -125,7 +126,7 @@ kops$ AWS_PROFILE=admin-main make dev-upload  STATIC_BUILD=yes "S3_BUCKET=s3://$
 For easy inclusion in container builds.
 * `https://github.com/<user>/kops/releases/tag/v<ci-version>-<git-sha>`
 ```bash
-cp "$(pwd)/.build/dist/linux/amd64/kops" /tmp/kops-linux-amd64
+cp "$(pwd)/.build/local/kops" /tmp/kops-linux-amd64
 sha256sum /tmp/kops-linux-amd64
 
 # Create a release in github
